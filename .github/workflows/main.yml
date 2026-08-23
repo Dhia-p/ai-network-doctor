@@ -1,0 +1,41 @@
+name: Build APK
+on:
+  push:
+    branches: [main, master]
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 90
+    steps:
+    - uses: actions/checkout@v4
+    - name: Install Java 17
+      run: |
+        sudo apt-get update
+        sudo apt-get install -y openjdk-17-jdk-headless
+    - name: Install build tools
+      run: |
+        sudo apt-get install -y python3-pip python3-venv python3-dev
+        sudo apt-get install -y build-essential cmake ninja-build
+        sudo apt-get install -y libsdl2-dev libsdl2-image-dev libsdl2-mixer-dev libsdl2-ttf-dev
+        sudo apt-get install -y libportmidi-dev libjpeg-dev libpng-dev zlib1g-dev
+        sudo apt-get install -y libffi-dev libssl-dev autoconf libtool pkg-config
+    - name: Install Cython and Buildozer
+      run: |
+        python3 -m pip install --upgrade pip
+        python3 -m pip install "cython==0.29.36" "buildozer==1.6.0"
+    - name: Generate icons
+      run: |
+        if [ -f make_assets.py ]; then
+          python3 make_assets.py
+        fi
+    - name: Build APK
+      run: |
+        export JAVA_HOME=/usr/lib/jvm/java-17-openjdk-amd64
+        buildozer android debug
+    - name: Upload APK
+      uses: actions/upload-artifact@v4
+      with:
+        name: app-debug
+        path: bin/*.apk
+        if-no-files-found: error
