@@ -1,0 +1,9 @@
+# --- Runtime dependencies for the Python side ---
+# KivyMD pulls in Kivy, but we pin a recent M3-capable release.
+Kivy==2.3.0
+kivymd==1.1.1
+Pillow>=10.0.0
+requests>=2.31.0
+
+# --- Android-only (provided by p4a, listed for clarity) ---
+# python-for-android supplies: pyjnius, android, plyer, urllib3

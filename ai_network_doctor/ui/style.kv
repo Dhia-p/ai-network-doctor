@@ -1,0 +1,38 @@
+# ============================================================
+# Global KV style — registers fonts, classes and reusable rules.
+# Loaded once by app.py.
+# ============================================================
+
+#:import AppTheme ui.theme.AppTheme
+
+<BaseCard@MDCard>
+    md_bg_color: AppTheme.BG_SURFACE_2
+    radius: 18
+    elevation: 4
+    padding: 16
+
+<GlassCard@MDCard>
+    md_bg_color: AppTheme.GLASS_TINT[:3] + [0.55]
+    radius: 24
+    elevation: 0
+    line_color: AppTheme.PRIMARY[:3] + [0.10]
+
+<GlowButton@MDRaisedButton>
+    md_bg_color: AppTheme.PRIMARY
+    text_color: 1, 1, 1, 1
+    elevation: 8
+    radius: 28
+    font_style: "Button"
+
+<AppLabel@MDLabel>
+    theme_text_color: "Custom"
+    text_color: 1, 1, 1, 1
+
+<HiLabel@AppLabel>
+    text_color: AppTheme.TEXT_HI
+
+<MedLabel@AppLabel>
+    text_color: AppTheme.TEXT_MED
+
+<LowLabel@AppLabel>
+    text_color: AppTheme.TEXT_LOW
